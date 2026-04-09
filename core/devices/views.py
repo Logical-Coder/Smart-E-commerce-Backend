@@ -1,3 +1,8 @@
-from django.shortcuts import render
+from rest_framework import viewsets
+from .models import Device
+from .serializers import DeviceSerializer
 
-# Create your views here.
+
+class DeviceViewSet(viewsets.ModelViewSet):
+    queryset = Device.objects.all().order_by("-created_at")
+    serializer_class = DeviceSerializer
