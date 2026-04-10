@@ -1,16 +1,16 @@
+import os
+import sys
 import pytest
-from devices.models import Device
 
+# Ensure root and django_backend are importable
+ROOT_DIR = os.path.abspath(os.path.dirname(__file__))
+DJANGO_BACKEND_DIR = os.path.join(ROOT_DIR, "django_backend")
 
-@pytest.fixture
-def device():
-    return Device.objects.create(
-        device_id="D1001",
-        name="Motor Sensor 1",
-        location="Plant A",
-        machine_type="Motor",
-        is_active=True,
-    )
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+if DJANGO_BACKEND_DIR not in sys.path:
+    sys.path.insert(0, DJANGO_BACKEND_DIR)
 
 
 @pytest.fixture
